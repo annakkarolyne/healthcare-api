@@ -30,3 +30,6 @@ out/
 .env
 update_senha.sql
 log_erro.txt
+
+# Windows download metadata
+*:Zone.Identifier

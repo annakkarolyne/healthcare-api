@@ -1,193 +1,139 @@
 # 🏥 HealthCare API
 
-Sistema de gestão para clínica médica — API REST desenvolvida em **Java + Spring Boot**, com autenticação via JWT, controle de acesso por perfil de usuário, agendamento de consultas, gestão financeira e documentação via Swagger.
+> REST API for clinic management, built with **Java 21, Spring Boot 3, Spring Security, JWT and PostgreSQL**.
 
-![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![JWT](https://img.shields.io/badge/Auth-JWT-black?logo=jsonwebtokens)
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-yellow)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.5-6DB33F?logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+![Status](https://img.shields.io/badge/status-in_development-yellow)
 
-**🔗 [Acesse o projeto em produção](https://healthcare-api-iv3z.onrender.com)** &nbsp;|&nbsp; **📖 [Documentação Swagger](https://healthcare-api-iv3z.onrender.com/swagger-ui.html)**
+**🔗 Live API:** https://healthcare-api-iv3z.onrender.com
+**📘 Swagger UI:** https://healthcare-api-iv3z.onrender.com/swagger-ui.html
 
-> ⚠️ O deploy está em uma instância gratuita do Render — a primeira requisição pode levar até 1 minuto para "acordar" o servidor.
-
----
-
-## 📌 Sobre o projeto
-
-A **HealthCare API** simula o backend de uma clínica médica real. Ela permite cadastrar médicos e pacientes, agendar, remarcar e cancelar consultas, registrar pagamentos e gerar relatórios financeiros mensais — tudo protegido por autenticação JWT e controle de acesso baseado em perfis (roles).
-
-O projeto foi construído com foco em **arquitetura em camadas**, **regras de negócio bem definidas** e **boas práticas de desenvolvimento backend com Spring**.
-
-> 🚧 Projeto em desenvolvimento ativo. Módulos de médicos, pacientes, consultas e pagamentos já estão implementados e testados. Veja a seção [Roadmap](#️-roadmap) para o que vem a seguir.
+> ⚠️ Hosted on Render's free tier: the first request may take about 1 minute while the server wakes up.
 
 ---
 
-## 📸 Capturas de tela
+## 📌 About
 
-### Tela de login
-![Tela de login](docs/screenshots/tela-login.png)
+HealthCare API is the back-end of a medical clinic management system. It manages **patients, doctors, appointments, medical records, payments and users**, with **role-based access control** so that each profile (admin, doctor, receptionist, patient) can only do what it is allowed to.
 
-### Painel administrativo
-![Dashboard](docs/screenshots/dashboard.png)
+The project follows a **layered architecture** (Controller → Service → Repository), uses **DTOs and mappers** to decouple the API from the database model, and versions the database schema with **Flyway** migrations.
 
----
+## 📸 Screenshots
 
-## 🗂️ Sumário
-
-- [Tecnologias](#-tecnologias)
-- [Arquitetura](#️-arquitetura)
-- [Modelo de dados](#️-modelo-de-dados)
-- [Perfis de acesso](#-perfis-de-acesso-roles)
-- [Regras de negócio](#️-regras-de-negócio)
-- [Endpoints principais](#-endpoints-principais)
-- [Como executar](#-como-executar)
-- [Documentação (Swagger)](#-documentação-swagger)
-- [Roadmap](#️-roadmap)
-- [Autora](#-autora)
-
----
-
-## 🚀 Tecnologias
-
-| Categoria | Tecnologia |
+| Login | Dashboard |
 |---|---|
-| Linguagem | Java 21 |
-| Framework | Spring Boot |
-| Segurança | Spring Security + JWT |
-| Banco de dados | PostgreSQL |
-| ORM | JPA / Hibernate |
-| Containerização | Docker & Docker Compose |
-| Documentação | Swagger / OpenAPI |
-| Deploy | Render |
+| ![Login](docs/screenshots/tela-login.png) | ![Dashboard](docs/screenshots/dashboard.png) |
 
----
+## 🛠️ Tech Stack
 
-## 🏗️ Arquitetura
-
-O projeto segue uma arquitetura em camadas, separando responsabilidades de forma clara:
-
-src/main/java/com/healthcare/api/
-├── controller # endpoints REST
-├── service # regras de negócio
-├── repository # acesso a dados (Spring Data JPA)
-├── entity # entidades JPA (tabelas)
-├── dto # objetos de transferência de dados
-├── mapper # conversão entity <-> dto
-├── config # configurações gerais (Swagger, CORS, etc)
-├── security # JWT, filtros, roles
-├── exception # tratamento global de exceções
-├── validation # validações customizadas
-└── util # utilitários
-
----
-
-## 🗄️ Modelo de dados
-
-Principais entidades e seus relacionamentos:
-
-- **Usuário** — autenticação e perfil de acesso
-- **Médico** — cadastro profissional (nome, CRM, especialidade)
-- **Paciente** — cadastro do paciente (nome, CPF, contato)
-- **Consulta** — vincula médico + paciente, com data, hora e status
-- **Pagamento** — vinculado a uma consulta, com valor e forma de pagamento
-
----
-
-## 🔐 Perfis de acesso (roles)
-
-| Role | Permissões |
+| Layer | Technologies |
 |---|---|
-| `ADMIN` | Acesso total ao sistema |
-| `MEDICO` | Acessa apenas seus próprios pacientes e consultas |
-| `RECEPCIONISTA` | Gerencia agenda e cadastros, sem acesso a prontuário |
-| `PACIENTE` | Acesso restrito às suas próprias informações |
+| Language | Java 21 |
+| Framework | Spring Boot 3.3.5 (Web, Data JPA, Validation) |
+| Security | Spring Security, JWT (jjwt 0.12.6), BCrypt |
+| Database | PostgreSQL 16, Flyway migrations |
+| Documentation | springdoc-openapi (Swagger UI) |
+| DevOps | Docker (multi-stage build), Docker Compose, Render |
+| Testing | JUnit 5, Mockito, Spring Security Test |
+| Other | Lombok, Maven |
 
-Toda a autorização é feita via **JWT**, validado em cada requisição por endpoints protegidos com Spring Security.
+## 🏗️ Architecture
 
----
+```
+com.healthcare.api
+├── controller   # REST endpoints
+├── service      # Business rules
+├── repository   # Spring Data JPA repositories
+├── entity       # JPA entities
+├── dto          # Request/Response DTOs
+├── mapper       # Entity <-> DTO conversion
+├── security     # JWT filter, token service, security config
+├── exception    # Global exception handling
+├── validation   # Custom validations
+├── config       # App and OpenAPI configuration
+└── util
+```
 
-## ⚖️ Regras de negócio
+## 👥 Access Roles
 
-✅ Não é possível agendar uma consulta em horário já ocupado
-✅ Consulta cancelada não pode receber pagamento
-✅ Consultas podem ser remarcadas e canceladas, com validação de estado
-🔲 Não é possível excluir médico com consulta futura agendada
-🔲 Paciente menor de idade precisa de responsável vinculado
-🔲 Recepcionista não pode acessar prontuário
-🔲 Médico só acessa dados de seus próprios pacientes
+| Role | Description |
+|---|---|
+| `ADMIN` | Full access, including user management |
+| `MEDICO` (Doctor) | Manages appointments and medical records |
+| `RECEPCIONISTA` (Receptionist) | Manages patients, scheduling and payments |
+| `PACIENTE` (Patient) | Accesses their own data and appointments |
 
-> ✅ = implementado e testado · 🔲 = em desenvolvimento
+## 🔌 Main Endpoints
 
----
+All protected endpoints require the header:
 
-## 📋 Endpoints principais
+```
+Authorization: Bearer <your_jwt_token>
+```
 
-### Médicos
-GET /medicos
-POST /medicos
-PUT /medicos/{id}
-DELETE /medicos/{id}
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/login` | Authenticate and receive a JWT |
+| `GET` `POST` | `/usuarios` | List / create users |
+| `GET` `PUT` `DELETE` | `/usuarios/{id}` | Get / update / delete a user |
+| `GET` `POST` | `/pacientes` | List / create patients |
+| `GET` `PUT` `DELETE` | `/pacientes/{id}` | Get / update / delete a patient |
+| `GET` `POST` | `/medicos` | List / create doctors |
+| `GET` `PUT` `DELETE` | `/medicos/{id}` | Get / update / delete a doctor |
+| `GET` `POST` | `/consultas` | List / schedule appointments |
+| `GET` | `/consultas/{id}` | Get an appointment |
+| `PUT` | `/consultas/{id}/cancelar` | Cancel an appointment |
+| `PUT` | `/consultas/{id}/remarcar` | Reschedule an appointment |
+| `GET` `POST` | `/prontuarios` | List / create medical records |
+| `GET` `PUT` | `/prontuarios/{id}` | Get / update a medical record |
+| `GET` `POST` | `/pagamentos` | List / register payments |
+| `GET` | `/pagamentos/{id}` | Get a payment |
+| `GET` | `/pagamentos/relatorio?ano=2026&mes=11` | Monthly revenue report |
 
-### Pacientes
-GET /pacientes
-POST /pacientes
+See the full, interactive documentation in **Swagger UI**.
 
-### Consultas
-POST /consultas
-PUT /consultas/{id}/remarcar
-PUT /consultas/{id}/cancelar
+## ▶️ Running Locally
 
-### Financeiro
-POST /pagamentos
-GET /pagamentos/relatorio?ano={ano}&mes={mes}
-
-Todos os endpoints protegidos exigem o header:
-
----
-
-## 🐳 Como executar
-
-**Pré-requisitos:** Docker e Docker Compose instalados.
+**Prerequisites:** Docker and Docker Compose.
 
 ```bash
-# 1. Clonar o repositório
 git clone https://github.com/annakkarolyne/healthcare-api.git
 cd healthcare-api
-
-# 2. Subir a aplicação e o banco de dados juntos
 docker-compose up --build
 ```
 
-A API estará disponível em `http://localhost:8080`.
+- API: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- PostgreSQL: `localhost:5433` (database `healthcare_db`)
 
----
+## 🧪 Tests
 
-## 📖 Documentação (Swagger)
+**24 unit tests** with **JUnit 5 and Mockito** cover the business rules in the service layer (`ConsultaService`, `MedicoService`, `PacienteService`, `PagamentoService`). A **security test** (`ProntuarioControllerSecurityTest`) checks role-based access to the medical records endpoints.
 
-Com a aplicação rodando, acesse a documentação interativa da API em:
-http://localhost:8080/swagger-ui.html
----
+```bash
+# Unit tests only (no database needed)
+mvn test -Dtest='*ServiceTest'
+
+# All tests (the security test needs PostgreSQL running)
+docker-compose up -d postgres
+mvn test
+```
 
 ## 🗺️ Roadmap
 
-- [x] CRUD de médicos
-- [x] Cadastro de pacientes com validação de CPF
-- [x] Agendamento, remarcação e cancelamento de consultas
-- [x] Registro de pagamentos e relatório mensal
-- [x] Autenticação JWT e controle por perfil
-- [x] Containerização com Docker
-- [x] Documentação Swagger
-- [x] Deploy em nuvem (Render)
-- [ ] Módulo de prontuário médico
-- [ ] Testes automatizados (JUnit + Mockito)
+- [x] JWT authentication and role-based authorization
+- [x] Patients, doctors, appointments and payments
+- [x] Medical records module
+- [x] Docker and cloud deploy
+- [x] Swagger/OpenAPI documentation
+- [x] Unit tests for the service layer (JUnit 5 + Mockito)
+- [ ] Integration tests with Testcontainers
+- [ ] CI pipeline with GitHub Actions
 
----
+## 👩‍💻 Author
 
-## 👩‍💻 Autora
-
-Desenvolvido por **Ana Caroline**, como projeto de portfólio para demonstrar domínio de Java, Spring Boot, Spring Security, arquitetura em camadas e boas práticas de desenvolvimento backend.
-
-🔗 [github.com/annakkarolyne](https://github.com/annakkarolyne)
+**Ana Caroline Bugatto**: Back-End Developer
+[LinkedIn](https://www.linkedin.com/in/ana-caroline-bugatto-580336299/) · [GitHub](https://github.com/annakkarolyne)
